@@ -38,7 +38,7 @@ FULL_SYSTEM = (
 )
 
 MODEL = st.secrets.get("model", "gemini-2.5-flash")
-MAX_TOKENS = 1024
+MAX_TOKENS = int(st.secrets.get("max_tokens", 4096))  # 返答の長さ上限（Secretsで調整可）
 
 
 def check_password() -> bool:
